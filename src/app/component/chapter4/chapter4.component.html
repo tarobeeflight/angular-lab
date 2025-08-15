@@ -1,1 +1,34 @@
-<p>chapter4 works!</p>
+<!-- 第４章 標準パイプ／ディレクティブ -->
+<div class="chapter">
+    <div class="chapter-title">{{chapterService.getFormatedTitle(4, 0)}}</div>
+    <div class="chapter-contents">
+        <!-- 目次 -->
+        <app-mokuji [chapter]="4"></app-mokuji>
+
+        <!-- 4.1 パイプ -->
+        <div class="section" id="chapter-4-1">
+            <div class="section-title">{{chapterService.getFormatedTitle(4, 1)}}</div>
+            <div class="section-contents">
+                <div class="unit">
+                    <div class="unit-title">基本</div>
+                    <div class="unit-contents">
+                        <!-- todo -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4.2 ディレクティブ -->
+        <div class="section" id="chapter-4-2">
+            <div class="section-title">{{chapterService.getFormatedTitle(4, 2)}}</div>
+            <div class="section-contents">
+                <div class="unit">
+                    <div class="unit-title">基本</div>
+                    <div class="unit-contents">
+                        <!-- todo -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

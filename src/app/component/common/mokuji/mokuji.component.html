@@ -1,0 +1,13 @@
+<!-- todo : routerとの兼ね合いでページ内遷移しない。angularで実装する必要あり。 -->
+<div class="mokuji">
+    <div class="mokuji-title">
+        目次
+    </div>
+    <div class="mokuji-contents">
+        <ul>
+            <ng-container *ngFor="let section of sectionList">
+                <li><a href="#chapter-{{section.chapter}}-{{section.section}}">{{chapterService.getFormatedTitle(section.chapter, section.section)}}</a></li>
+            </ng-container>
+        </ul>
+    </div>
+</div>

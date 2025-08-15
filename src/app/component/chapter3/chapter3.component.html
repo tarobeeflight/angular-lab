@@ -1,27 +1,13 @@
+<!-- 第３章 データバインディング -->
 <div class="chapter">
-    <div class="chapter-title">第３章 データバインディング</div>
+    <div class="chapter-title">{{chapterService.getFormatedTitle(3, 0)}}</div>
     <div class="chapter-contents">
-
-        <!-- todo : routerとの兼ね合いでページ内遷移しない。angularで実装する必要あり。 -->
-        <div class="mokuji">
-            <div class="mokuji-title">
-                目次
-            </div>
-            <div class="mokuji-contents">
-                <ul>
-                    <li><a href="#chapter-3-1">3.1 データバインディングの基本</a></li>
-                    <li><a href="#chapter-3-2">3.2 Interpolation（補完）構文</a></li>
-                    <li><a href="#chapter-3-3">3.3 プロパティバインディング</a></li>
-                    <li><a href="#chapter-3-4">3.4 属性/クラス/スタイルバインディング</a></li>
-                    <li><a href="#chapter-3-5">3.5 イベントバインディング</a></li>
-                    <li><a href="#chapter-3-6">3.6 双方向バインディング</a></li>
-                </ul>
-            </div>
-        </div>
+        <!-- 目次 -->
+        <app-mokuji [chapter]="3"></app-mokuji>
 
         <!-- 3.2 Interpolation（補完）構文 -->
         <div class="section" id="chapter-3-2">
-            <div class="section-title">3.2 Interpolation（補完）構文</div>
+            <div class="section-title">{{chapterService.getFormatedTitle(3, 2)}}</div>
             <div class="section-contents">
 
                 <div class="unit">
@@ -74,7 +60,7 @@
 
         <!-- 3.3 プロパティバインディング -->
         <div class="section">
-            <div class="section-title">3.3 プロパティバインディング</div>
+            <div class="section-title">{{chapterService.getFormatedTitle(3, 3)}}</div>
             <div class="section-contents">
                 <div class="unit">
                     <div class="unit-title">「HTMLタグの属性」と「HTML要素のプロパティ」の違い（自習）</div>
@@ -261,7 +247,7 @@
 
         <!-- 3.5 イベントバインディング -->
         <div class="section">
-            <div class="section-title">3.5 イベントバインディング</div>
+            <div class="section-title">{{chapterService.getFormatedTitle(3, 5)}}</div>
             <div class="section-contents">
 
 
@@ -371,7 +357,7 @@
 
         <!-- 3.6 双方向バインディング -->
         <div class="section">
-            <div class="section-title">3.6 双方向バインディング</div>
+            <div class="section-title">{{chapterService.getFormatedTitle(3, 6)}}</div>
             <div class="section-contents">
                 <ul>
                     <li>

@@ -14,7 +14,6 @@ nav {
 nav ul {
     display: flex;
     list-style: none;
-    /* リストの点（・）を非表示にする */
     padding: 0;
     margin: 0;
 }
@@ -95,42 +94,6 @@ main {
 
 .paragraph {
     padding: 0px 10px;
-}
-
-.mokuji {
-    position: relative;
-    margin: 2rem 0;
-    padding: 1rem 1rem;
-    border: solid 3px #aaaab0;
-    border-radius: 8px;
-}
-.mokuji-title {
-    position: absolute;
-    display: inline-block;
-    top: -13px;
-    left: 10px;
-    padding: 0 9px;
-    line-height: 1;
-    font-size: 19px;
-    background: #FFF;
-    color: #aaaab0;
-    font-weight: bold;
-}
-.mokuji-contents {
-    margin: 0; 
-    padding: 0;
-}
-
-.mokuji-contents li {
-    list-style: none;
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-}
-
-.mokuji-contents a {
-    color: black;
-    text-decoration: none;
-    border-bottom: 1px solid gray;
 }
 
 .output-container {

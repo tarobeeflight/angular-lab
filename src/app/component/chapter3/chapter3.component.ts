@@ -3,13 +3,15 @@ import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeHtml, SafeResourceUrl } from '@angular/platform-browser';
 import { CodeBlockComponent } from '../common/code-block/code-block.component';
 import { MessageService } from '../../service/common/message.service';
+import { MokujiComponent } from '../common/mokuji/mokuji.component';
+import { ChapterSectionService } from '../../service/common/chapter-section.service';
 
 @Component({
   selector: 'app-chapter3',
   standalone: true,
   // 双方向バインディングのためにFormsModuleをインポート
   // スタンドアロン構成のためモジュールは存在しないので各コンポーネントに直接インポート
-  imports: [FormsModule, CodeBlockComponent],
+  imports: [FormsModule, MokujiComponent, CodeBlockComponent],
   templateUrl: './chapter3.component.html',
   styleUrl: './chapter3.component.scss'
 })
@@ -48,7 +50,7 @@ export class Chapter3Component {
     // 座標は割愛
   }
 
-  constructor(private sanitizer: DomSanitizer, public messageService: MessageService) {
+  constructor(private sanitizer: DomSanitizer, public messageService: MessageService, public chapterService: ChapterSectionService) {
     this.safeHtml = sanitizer.bypassSecurityTrustHtml(this.html);
     this.safeUrl = sanitizer.bypassSecurityTrustResourceUrl(this.url);
   }
