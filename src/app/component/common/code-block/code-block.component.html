@@ -1,0 +1,9 @@
+<div class="code-container">
+  <div class="code-header">
+    <span class="filename">{{ filename }}</span>
+    <button (click)="onCopy()" class="copy-button">コピー</button>
+  </div>
+  <div class="code-body">
+    <pre><code [class]="'language-' + language">{{message}}</code></pre>
+  </div>
+</div>

@@ -1,0 +1,396 @@
+<div class="chapter">
+    <div class="chapter-title">第３章 データバインディング</div>
+    <div class="chapter-contents">
+
+        <!-- todo : routerとの兼ね合いでページ内遷移しない。angularで実装する必要あり。 -->
+        <div class="mokuji">
+            <div class="mokuji-title">
+                目次
+            </div>
+            <div class="mokuji-contents">
+                <ul>
+                    <li><a href="#chapter-3-1">3.1 データバインディングの基本</a></li>
+                    <li><a href="#chapter-3-2">3.2 Interpolation（補完）構文</a></li>
+                    <li><a href="#chapter-3-3">3.3 プロパティバインディング</a></li>
+                    <li><a href="#chapter-3-4">3.4 属性/クラス/スタイルバインディング</a></li>
+                    <li><a href="#chapter-3-5">3.5 イベントバインディング</a></li>
+                    <li><a href="#chapter-3-6">3.6 双方向バインディング</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 3.2 Interpolation（補完）構文 -->
+        <div class="section" id="chapter-3-2">
+            <div class="section-title">3.2 Interpolation（補完）構文</div>
+            <div class="section-contents">
+
+                <div class="unit">
+                    <div class="unit-title">基本</div>
+                    <div class="unit-contents">
+                        InnerHTML内にコンポーネントのプロパティを埋めこむ
+                        <div class="paragraph">
+                            <app-code-block messageId="chapter3_syntax1" filename="構文" language="html"></app-code-block>
+                            <app-code-block messageId="chapter3_code1" filename=".html"
+                                language="HTML"></app-code-block>
+                            <app-code-block messageId="chapter3_code2" filename=".ts"
+                                language="typescript"></app-code-block>
+                            <div class="output-container">
+                                <span class="output-title">出力</span>
+                                <div>dataの値は{{data}}です。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">補完バインディング内で利用できないもの</div>
+                    <div class="unit-contents">
+                        <ul>
+                            <li>代入演算子 ex) =, +=</li>
+                            <li>new演算子</li>
+                            <li>連結演算子 ex) ; ,</li>
+                            <li>インクリメント/デクリメント演算子</li>
+                            <li>ビット演算子 ex) |, &</li>
+                            <li>グローバル名前空間のオブジェクト ex) window, document, console, Math</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">補完バインディング内でのみ利用できるもの</div>
+                    <div class="unit-contents">
+                        <ul>
+                            <li>
+                                安全演算子 : ?.
+                                <div ngNonBindable>{{member.name}} → エラー</div>
+                                <div><span ngNonBindable>{{member?.name}} → </span>{{member?.name}}</div>
+                                注意：本のようにmemberそのものを記述しないとエラーになる。型定義してnullにしておく
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3.3 プロパティバインディング -->
+        <div class="section">
+            <div class="section-title">3.3 プロパティバインディング</div>
+            <div class="section-contents">
+                <div class="unit">
+                    <div class="unit-title">「HTMLタグの属性」と「HTML要素のプロパティ」の違い（自習）</div>
+                    <div class="unit-contents">
+                        HTMLタグの属性
+                        <ul>
+                            <li>HTMLファイル内で定義される</li>
+                            <li>値は常に文字列</li>
+                            <li>大文字小文字は区別しない</li>
+                            <li>ベタ打ちされた初期値から更新されない</li>
+                            <li>初期状態を表すことが目的</li>
+                        </ul>
+                        HTML要素のプロパティ
+                        <ul>
+                            <li>JavaScriptのDOMオブジェクトとして定義（生成）される</li>
+                            <li>値に応じた型をとる</li>
+                            <li>大文字小文字を区別して、基本キャメルケースを適用</li>
+                            <li>値が動的に変化する</li>
+                            <li>現在の状態を表すことが目的</li>
+                        </ul>
+                        具体例
+                        <app-code-block messageId="chapter3_code3" filename=".html" language="HTML"></app-code-block>
+                        <ul>
+                            <li>属性（Attribute）: checked="checked"（初期状態を設定）</li>
+                            <li>プロパティ（Property）: element.checked（現在の状態、true/falseの真偽値）</li>
+                        </ul>
+                        ユーザーがチェックボックスをクリックすると:
+                        <ul>
+                            <li>属性の値は変わらない（checked="checked"のまま）</li>
+                            <li>プロパティの値は変わる（element.checkedがtrueまたはfalseに）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">基本</div>
+                    <div class="unit-contents">
+                        HTML要素のプロパティにコンポーネントのプロパティを埋め込む。以下の３パターンどれでも良い。
+                        <ul>
+                            <li>
+                                構文１
+                                <div class="paragraph">
+                                    <app-code-block messageId="chapter3_syntax2" filename="構文"
+                                        language="html"></app-code-block>
+                                    <app-code-block messageId="chapter3_code4" filename=".html"
+                                        language="HTML"></app-code-block>
+                                    <div class="output-container">
+                                        <span class="output-title">出力</span>
+                                        <div [class]="redClass">構文１</div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li>
+                                構文２
+                                <div class="paragraph">
+                                    <app-code-block messageId="chapter3_syntax3" filename="構文"
+                                        language="html"></app-code-block>
+                                    <app-code-block messageId="chapter3_code5" filename=".html"
+                                        language="HTML"></app-code-block>
+                                    <div class="output-container">
+                                        <span class="output-title">出力</span>
+                                        <div bind-class="redClass">構文２</div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <ul>
+                            <li>
+                                構文３
+                                <div class="paragraph">
+                                    <app-code-block messageId="chapter3_syntax4" filename="構文"
+                                        language="html"></app-code-block>
+                                    <app-code-block messageId="chapter3_code6" filename=".html"
+                                        language="HTML"></app-code-block>
+                                    <div class="output-container">
+                                        <span class="output-title">出力</span>
+                                        <div class="{{redClass}}">構文３</div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">HTML文字列のバインド</div>
+                    <div class="unit-contents">
+                        HTML文字列をバインドするとエスケープ処理されてただの文字列として表示される
+                        <div class="paragraph">
+                            <app-code-block messageId="chapter3_code7" filename=".html"
+                                language="HTML"></app-code-block>
+                            <app-code-block messageId="chapter3_code8" filename=".ts"
+                                language="typescript"></app-code-block>
+                            <div class="output-container">
+                                <span class="output-title">出力</span>
+                                <div>{{html}}</div>
+                            </div>
+                        </div>
+                        innerHTMLプロパティへプロパティバインディングすればHTML要素と認識される。<br>
+                        ただし、script/button/input/styleプロパティなどはサニタイズされる。
+                        <div class="paragraph">
+                            <app-code-block messageId="chapter3_code9" filename=".html"
+                                language="HTML"></app-code-block>
+                            <app-code-block messageId="chapter3_code10" filename=".ts"
+                                language="typescript"></app-code-block>
+                            <div class="output-container">
+                                <span class="output-title">出力</span>
+                                <div [innerHTML]="html"></div>
+                            </div>
+                        </div>
+                        SafeHtmlを使用してinnerHTMLにバインドすれば全てのHTML要素をバインドできる（安全性の考慮が必要）
+                        <div class="paragraph">
+                            <app-code-block messageId="chapter3_code11" filename=".html"
+                                language="HTML"></app-code-block>
+                            <app-code-block messageId="chapter3_code12" filename=".ts"
+                                language="typescript"></app-code-block>
+                            <div class="output-container">
+                                <span class="output-title">出力</span>
+                                <div [innerHTML]="safeHtml"></div>
+                            </div>
+                        </div>
+                        インラインフレームであるiframe要素に外部リソースをバインドする際もサニタイズをスキップさせる必要がある
+                        <div class="paragraph">
+                            <app-code-block messageId="chapter3_code13" filename=".html"
+                                language="HTML"></app-code-block>
+                            <app-code-block messageId="chapter3_code14" filename=".ts"
+                                language="typescript"></app-code-block>
+                            <div class="output-container">
+                                <span class="output-title">出力</span>
+                                <div><iframe [src]="safeUrl" frameborder="0"></iframe></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">プロパティバインディングの特殊系</div>
+                    <div class="unit-contents">
+                        属性バインディング
+                        <ul>
+                            <li>HTML要素が属性と同名のプロパティを持っていない場合、プロパティバインディングは機能せず、属性バインディングを使用する</li>
+                            <li>構文：[attr.属性名]="変数"</li>
+                            <li>
+                                具体例（rowspanは属性は存在するがプロパティは存在しない）
+                                <table border="1">
+                                    <tr>
+                                        <td [attr.rowspan]="len">結合</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                    </tr>
+                                </table>
+                            </li>
+                        </ul>
+                        クラスバインディング
+                        <ul>
+                            <li>
+                                プロパティバインディングだと後ろに記載されているプロパティで上書きされる
+                                → しかし、今は全て適用されてしまっている？？
+                                <div class="line back" [class]="redClass">プロパティバインディング</div>
+                            </li>
+                            <li>
+                                クラスバインディングならそれぞれのクラスの着脱が可能
+                                <div class="line back" [class.red]="redFlag">クラスパインディング</div>
+                            </li>
+                            <li>構文：[class.クラス名]="変数"</li>
+                        </ul>
+                        スタイルバインディング
+                        <ul>
+                            <li>クラスバインディングのCSSスタイル版</li>
+                            <li>構文：[style.スタイルプロパティ名]="変数"</li>
+                            <div [style.background-color]="bcolor">スタイルバインディング</div>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3.5 イベントバインディング -->
+        <div class="section">
+            <div class="section-title">3.5 イベントバインディング</div>
+            <div class="section-contents">
+
+
+                <ul>
+                    <li>構文：&lt;タグ要素 (イベント名)="命令群"&gt;～&lt;/タグ要素&gt;</li>
+                    <li>命令群内ではAngularが自動生成したイベントオブジェクトを使用できる</li>
+                    <li>イベントオブジェクトは固定の名前($event)で、イベントを発生する要素によって型は変わる</li>
+                </ul>
+                <div class="unit">
+                    <div class="unit-title">イベントの種類</div>
+                    <div class="unit-contents">
+
+                        <div class="event-exam">
+                            <button (click)="onclick($event)" (dblclick)="onDblClick($event)">クリック</button>
+                            <div class="event-exam-child">
+                                クリック
+                                <ul>
+                                    <li>イベントオブジェクトはMouseEvent型</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="event-exam">
+                            <button (dblclick)="onDblClick($event)">クリック</button>
+                            <div class="event-exam-child">
+                                ダブルクリック
+                                <ul>
+                                    <li>イベントオブジェクトはMouseEvent型</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="event-exam">
+                            <button (mousedown)="onMouseDown($event)" (mouseup)="onMouseUp($event)">アップダウン</button>
+                            <div class="event-exam-child">
+                                マウスアップ
+                                <ul>
+                                    <li>イベントオブジェクトはMouseEvent型</li>
+                                </ul>
+                            </div>
+                            <div class="event-exam-child">
+                                マウスダウン
+                                <ul>
+                                    <li>イベントオブジェクトはMouseEvent型</li>
+                                </ul>
+                            </div>
+                        </div>
+                        ※めんどくさくて主要イベントを網羅するの断念
+                        ※エンターキーが押されたとき専用のkeyUpイベントもある
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">イベントオブジェクトの使い方</div>
+                    <div class="unit-contents">
+                        <button (click)="onClickForEventObject($event)">マウスイベント</button>
+                        <ul>
+                            <li>$event.type = {{eventObject.type}}</li>
+                            <li>
+                                <p>$event.target = {{eventObject.target}}</p>
+                                <p>※targetはEventTarget型でDOM要素などにimplementsされているからキャストしてから使用する</p>
+                            </li>
+                            <li>$event.timeStamp = {{eventObject.timeStamp}}</li>
+                            <li>$event.altKey = {{eventObject.altKey}}</li>
+                            <li>$event.ctrlKey = {{eventObject.ctrlKey}}</li>
+                            <li>$event.shiftKey = {{eventObject.shiftKey}}</li>
+                            <li>
+                                <p>※クリックイベントにはwhichは存在しない</p>
+                                <p>※座標関連は割愛</p>
+                            </li>
+                        </ul>
+                        <input type="text" (keypress)="onKeyPressForEventObject($event)" />
+                        <ul>
+                            <li>whitchは非推奨になってkeyかcodeプロパティを使用する</li>
+                            <li>$event.key = {{eventObject.key}}</li>
+                            <li>$event.code = {{eventObject.code}}</li>
+                            <li>$event.preventDefault()はイベントのデフォルト操作を打ち消す</li>
+                            <li>例）数字以外のキーボード入力を無効化</li>
+                        </ul>
+                        <div class="outer" (click)="onClickOuter()">
+                            <div class="inner" (click)="onClickInner()">bubble</div>
+                        </div>
+                        <div class="outer" (click)="onClickOuter()">
+                            <div class="inner" (click)="onClickInnerStopPropagation($event)">stop bubble</div>
+                        </div>
+                        <ul>
+                            <li>内側の要素にも外側の要素にもイベントが設定されている場合、内側のイベント→外側のイベントと渡っていく</li>
+                            <li>内側のイベントで$evnet.stopPropergation()を使用すれば外側への伝播を止められる</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">テンプレート参照変数</div>
+                    <div class="unit-contents">
+                        <ul>
+                            <li>構文：&lt;タグ要素 #テンプレート参照変数名 ... /&gt;</li>
+                            <li>HTML内で要素にアクセスするための変数</li>
+                            <li>要素のプロパティやメソッドにアクセスできる</li>
+                            <li>ただ、フォームコントロールを使用すればテンプレート参照変数は不要っぽい</li>
+                        </ul>
+                        <input #txt type="text" (input)="onInputForTempleteSanshoHensu(txt.value)">
+                        <ul [innerHTML]="msg"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3.6 双方向バインディング -->
+        <div class="section">
+            <div class="section-title">3.6 双方向バインディング</div>
+            <div class="section-contents">
+                <ul>
+                    <li>
+                        準備
+                        <ul>
+                            <li>ルートモジュール(app.module.ts)のデコレーターでFomrsModuleをインポートする</li>
+                            <li>スタンドアロン構成の場合、コンポーネントでインポートする</li>
+                            <li>ルートコンポーネント(app.component.ts)ではなく子コンポーネント(chapter3.component.ts)でインポートする</li>
+                            <li>FormsModuleについては５章で解説</li>
+                        </ul>
+                    </li>
+                    <li>構文：&lt;要素タグ name="要素名" [(ngModel)]="変数名" /&gt;</li>
+                    <li>ngModelディレクティブに変数を紐づける（ディレクティブの説明は４章）</li>
+                    <li>ngModelを使用する場合、要素の識別のためにnameが必須</li>
+                    <li>多分、これもフォームコントロールを使用するなら特に使わないのかも</li>
+                </ul>
+                <input type="text" [(ngModel)]="myName" />
+                <div>こんにちは、{{myName}}さん！</div>
+            </div>
+        </div>
+    </div>
+</div>
