@@ -25,6 +25,8 @@ export class Chapter3Component {
   greenClass = 'green';
   bcolor = "#0ff";
   len = 3;
+  clazz = 'fore';
+  flag = true;
   url = "http://www.wings.msn.to/";
   safeUrl: SafeResourceUrl;
   html = `<script>window.alert("ようこそ");</script>

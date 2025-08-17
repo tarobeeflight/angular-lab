@@ -14,16 +14,13 @@
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
                         InnerHTML内にコンポーネントのプロパティを埋めこむ
-                        <div class="paragraph">
-                            <app-code-block messageId="chapter3_syntax1" filename="構文" language="html"></app-code-block>
-                            <app-code-block messageId="chapter3_code1" filename=".html"
-                                language="HTML"></app-code-block>
-                            <app-code-block messageId="chapter3_code2" filename=".ts"
-                                language="typescript"></app-code-block>
-                            <div class="output-container">
-                                <span class="output-title">出力</span>
-                                <div>dataの値は{{data}}です。</div>
-                            </div>
+                        <app-code-block messageId="chapter3_syntax1" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code1" filename=".html" language="HTML"></app-code-block>
+                        <app-code-block messageId="chapter3_code2" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>dataの値は{{data}}です。</div>
                         </div>
                     </div>
                 </div>
@@ -62,6 +59,7 @@
         <div class="section">
             <div class="section-title">{{chapterService.getFormatedTitle(3, 3)}}</div>
             <div class="section-contents">
+
                 <div class="unit">
                     <div class="unit-title">「HTMLタグの属性」と「HTML要素のプロパティ」の違い（自習）</div>
                     <div class="unit-contents">
@@ -81,13 +79,12 @@
                             <li>値が動的に変化する</li>
                             <li>現在の状態を表すことが目的</li>
                         </ul>
-                        具体例
                         <app-code-block messageId="chapter3_code3" filename=".html" language="HTML"></app-code-block>
                         <ul>
                             <li>属性（Attribute）: checked="checked"（初期状態を設定）</li>
                             <li>プロパティ（Property）: element.checked（現在の状態、true/falseの真偽値）</li>
                         </ul>
-                        ユーザーがチェックボックスをクリックすると:
+                        ユーザーがチェックボックスをクリックすると
                         <ul>
                             <li>属性の値は変わらない（checked="checked"のまま）</li>
                             <li>プロパティの値は変わる（element.checkedがtrueまたはfalseに）</li>
@@ -98,52 +95,28 @@
                 <div class="unit">
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
-                        HTML要素のプロパティにコンポーネントのプロパティを埋め込む。以下の３パターンどれでも良い。
-                        <ul>
-                            <li>
-                                構文１
-                                <div class="paragraph">
-                                    <app-code-block messageId="chapter3_syntax2" filename="構文"
-                                        language="html"></app-code-block>
-                                    <app-code-block messageId="chapter3_code4" filename=".html"
-                                        language="HTML"></app-code-block>
-                                    <div class="output-container">
-                                        <span class="output-title">出力</span>
-                                        <div [class]="redClass">構文１</div>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                        <ul>
-                            <li>
-                                構文２
-                                <div class="paragraph">
-                                    <app-code-block messageId="chapter3_syntax3" filename="構文"
-                                        language="html"></app-code-block>
-                                    <app-code-block messageId="chapter3_code5" filename=".html"
-                                        language="HTML"></app-code-block>
-                                    <div class="output-container">
-                                        <span class="output-title">出力</span>
-                                        <div bind-class="redClass">構文２</div>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                        <ul>
-                            <li>
-                                構文３
-                                <div class="paragraph">
-                                    <app-code-block messageId="chapter3_syntax4" filename="構文"
-                                        language="html"></app-code-block>
-                                    <app-code-block messageId="chapter3_code6" filename=".html"
-                                        language="HTML"></app-code-block>
-                                    <div class="output-container">
-                                        <span class="output-title">出力</span>
-                                        <div class="{{redClass}}">構文３</div>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
+                        HTML要素のプロパティにコンポーネントのプロパティを埋め込む。以下の３パターンどれでも良い。<br>
+                        ・構文１
+                        <app-code-block messageId="chapter3_syntax2" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code4" filename=".html" language="HTML"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div [class]="redClass">構文１</div>
+                        </div>
+                        ・構文２
+                        <app-code-block messageId="chapter3_syntax3" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code5" filename=".html" language="HTML"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div bind-class="redClass">構文２</div>
+                        </div>
+                        ・構文３
+                        <app-code-block messageId="chapter3_syntax4" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code6" filename=".html" language="HTML"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div class="{{redClass}}">構文３</div>
+                        </div>
                     </div>
                 </div>
 
@@ -151,63 +124,63 @@
                     <div class="unit-title">HTML文字列のバインド</div>
                     <div class="unit-contents">
                         HTML文字列をバインドするとエスケープ処理されてただの文字列として表示される
-                        <div class="paragraph">
-                            <app-code-block messageId="chapter3_code7" filename=".html"
-                                language="HTML"></app-code-block>
-                            <app-code-block messageId="chapter3_code8" filename=".ts"
-                                language="typescript"></app-code-block>
-                            <div class="output-container">
-                                <span class="output-title">出力</span>
-                                <div>{{html}}</div>
-                            </div>
+                        <app-code-block messageId="chapter3_code7" filename=".html" language="HTML"></app-code-block>
+                        <app-code-block messageId="chapter3_code8" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>{{html}}</div>
                         </div>
                         innerHTMLプロパティへプロパティバインディングすればHTML要素と認識される。<br>
                         ただし、script/button/input/styleプロパティなどはサニタイズされる。
-                        <div class="paragraph">
-                            <app-code-block messageId="chapter3_code9" filename=".html"
-                                language="HTML"></app-code-block>
-                            <app-code-block messageId="chapter3_code10" filename=".ts"
-                                language="typescript"></app-code-block>
-                            <div class="output-container">
-                                <span class="output-title">出力</span>
-                                <div [innerHTML]="html"></div>
-                            </div>
+                        <app-code-block messageId="chapter3_code9" filename=".html" language="HTML"></app-code-block>
+                        <app-code-block messageId="chapter3_code10" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div [innerHTML]="html"></div>
                         </div>
                         SafeHtmlを使用してinnerHTMLにバインドすれば全てのHTML要素をバインドできる（安全性の考慮が必要）
-                        <div class="paragraph">
-                            <app-code-block messageId="chapter3_code11" filename=".html"
-                                language="HTML"></app-code-block>
-                            <app-code-block messageId="chapter3_code12" filename=".ts"
-                                language="typescript"></app-code-block>
-                            <div class="output-container">
-                                <span class="output-title">出力</span>
-                                <div [innerHTML]="safeHtml"></div>
-                            </div>
+                        <app-code-block messageId="chapter3_code11" filename=".html" language="HTML"></app-code-block>
+                        <app-code-block messageId="chapter3_code12" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div [innerHTML]="safeHtml"></div>
                         </div>
                         インラインフレームであるiframe要素に外部リソースをバインドする際もサニタイズをスキップさせる必要がある
-                        <div class="paragraph">
-                            <app-code-block messageId="chapter3_code13" filename=".html"
-                                language="HTML"></app-code-block>
-                            <app-code-block messageId="chapter3_code14" filename=".ts"
-                                language="typescript"></app-code-block>
-                            <div class="output-container">
-                                <span class="output-title">出力</span>
-                                <div><iframe [src]="safeUrl" frameborder="0"></iframe></div>
-                            </div>
+                        <app-code-block messageId="chapter3_code13" filename=".html" language="HTML"></app-code-block>
+                        <app-code-block messageId="chapter3_code14" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div><iframe [src]="safeUrl" frameborder="0"></iframe></div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+
+        <!-- 3.4 属性／クラス／スタイルバインディング -->
+        <div class="section">
+            <div class="section-title">{{chapterService.getFormatedTitle(3, 4)}}</div>
+            <div class="section-contents">
+                コンポーネント→ビュー方向のバインディングは基本的にプロパティバインディングだが、以下の状況では他の構文を使用する。
 
                 <div class="unit">
-                    <div class="unit-title">プロパティバインディングの特殊系</div>
+                    <div class="unit-title">属性バインディング</div>
                     <div class="unit-contents">
-                        属性バインディング
-                        <ul>
-                            <li>HTML要素が属性と同名のプロパティを持っていない場合、プロパティバインディングは機能せず、属性バインディングを使用する</li>
-                            <li>構文：[attr.属性名]="変数"</li>
-                            <li>
-                                具体例（rowspanは属性は存在するがプロパティは存在しない）
-                                <table border="1">
+                        HTML要素が属性と同名のプロパティを持っていない場合、プロパティバインディングは機能せず、属性バインディングを使用する<br>
+                        例）rowspan : 属性は存在するがプロパティは存在しない
+                        <app-code-block messageId="chapter3_syntax5" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code15" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter3_code16" filename=".html" language="HTML"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <table class="conbined-table">
                                     <tr>
                                         <td [attr.rowspan]="len">結合</td>
                                         <td>1</td>
@@ -219,27 +192,60 @@
                                         <td>3</td>
                                     </tr>
                                 </table>
-                            </li>
-                        </ul>
-                        クラスバインディング
-                        <ul>
-                            <li>
-                                プロパティバインディングだと後ろに記載されているプロパティで上書きされる
-                                → しかし、今は全て適用されてしまっている？？
-                                <div class="line back" [class]="redClass">プロパティバインディング</div>
-                            </li>
-                            <li>
-                                クラスバインディングならそれぞれのクラスの着脱が可能
-                                <div class="line back" [class.red]="redFlag">クラスパインディング</div>
-                            </li>
-                            <li>構文：[class.クラス名]="変数"</li>
-                        </ul>
-                        スタイルバインディング
-                        <ul>
-                            <li>クラスバインディングのCSSスタイル版</li>
-                            <li>構文：[style.スタイルプロパティ名]="変数"</li>
-                            <div [style.background-color]="bcolor">スタイルバインディング</div>
-                        </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">クラスバインディング</div>
+                    <div class="unit-contents">
+                        <p>class属性（classプロパティ）に特化したバインディング構文。プロパティバインディングよりも、クラスの着脱をシンプルに記述可能。</p>
+
+                        ・クラスバインディングを使用しない場合（プロパティバインディング）<br>
+                        ！！本と矛盾（調べても不明）！！<br>
+                        本：class属性で設定されていたline, backは打ち消され、プロパティバインディングのforeのみが適用される<br>
+                        実際：line, backに追加してforeも適用される
+                        <app-code-block messageId="chapter3_code17" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter3_code18" filename=".html" language="HTML"></app-code-block>
+                        <app-code-block messageId="chapter3_code19" filename=".scss" language="css"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <div class="line back" [class]="clazz">プロパティバインディング</div>
+                            </div>
+                        </div>
+
+                        ・クラスバインディングの場合：それぞれのクラスで着脱可能
+                        <app-code-block messageId="chapter3_syntax6" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code20" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter3_code21" filename=".html" language="HTML"></app-code-block>
+                        <app-code-block messageId="chapter3_code19" filename=".scss" language="css"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <div class="line back" [class.fore]="flag">クラスバインディング</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">スタイルバインディング</div>
+                    <div class="unit-contents">
+                        クラスバインディングのCSSスタイル版。スタイル１つ１つを着脱する際に簡潔に記述可能。
+                        <app-code-block messageId="chapter3_syntax7" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code22" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter3_code23" filename=".html" language="HTML"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <div [style.background-color]="bcolor">スタイルバインディング</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -359,23 +365,25 @@
         <div class="section">
             <div class="section-title">{{chapterService.getFormatedTitle(3, 6)}}</div>
             <div class="section-contents">
-                <ul>
-                    <li>
-                        準備
-                        <ul>
-                            <li>ルートモジュール(app.module.ts)のデコレーターでFomrsModuleをインポートする</li>
-                            <li>スタンドアロン構成の場合、コンポーネントでインポートする</li>
-                            <li>ルートコンポーネント(app.component.ts)ではなく子コンポーネント(chapter3.component.ts)でインポートする</li>
-                            <li>FormsModuleについては５章で解説</li>
-                        </ul>
-                    </li>
-                    <li>構文：&lt;要素タグ name="要素名" [(ngModel)]="変数名" /&gt;</li>
-                    <li>ngModelディレクティブに変数を紐づける（ディレクティブの説明は４章）</li>
-                    <li>ngModelを使用する場合、要素の識別のためにnameが必須</li>
-                    <li>多分、これもフォームコントロールを使用するなら特に使わないのかも</li>
-                </ul>
-                <input type="text" [(ngModel)]="myName" />
-                <div>こんにちは、{{myName}}さん！</div>
+
+                <div class="unit">
+                    <div class="unit-title">ngModel</div>
+                    <div class="unit-contents">
+                        フォーム要素の状態をプロパティに紐づける。フォーム要素にname属性が必須。
+                        <app-code-block messageId="chapter3_syntax8" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter3_code24" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter3_code25" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <input type="text" [(ngModel)]="myName" />
+                                <div>こんにちは、{{myName}}さん！</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>

@@ -9,10 +9,245 @@
         <div class="section" id="chapter-4-1">
             <div class="section-title">{{chapterService.getFormatedTitle(4, 1)}}</div>
             <div class="section-contents">
+
                 <div class="unit">
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        <app-code-block messageId="chapter4_syntax1" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code1" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code2" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>{{str | slice :3 :5}}</div>
+                        </div>
+                        「|」を連ねて複数のパイプを適用することも可能
+                        <app-code-block messageId="chapter4_code3" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>{{str | slice :3 :5 | uppercase}}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">lowercase／uppercase／titlecase</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_code4" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code5" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{title}}<br>
+                                {{title | uppercase}}<br>
+                                {{title | lowercase}}<br>
+                                {{title | titlecase}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">json</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_code6" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code7" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{obj}}<br><br>
+                                {{obj | json}}<br><br>
+                                <pre>{{obj | json}}</pre><br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">slice</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_syntax2" filename="構文" language="html"></app-code-block>
+                        <ul>
+                            <li>引数endを省略した場合、末尾まで取り出す</li>
+                            <li>先頭の文字のインデックスは0</li>
+                            <li>インデックスを負数で指定した場合、末尾の文字が-1で先頭に向かって絶対値が増加する</li>
+                            <li>startのインデックスの文字は含み、endのインデックスの文字は含まない</li>
+                            <li>startが文字列長を越えている場合、空文字になる</li>
+                            <li>startが先頭文字を超えた負数で指定されている場合、先頭から取得する</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_code8" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code9" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{str2}}<br>
+                                {{str2 | slice :3}}<br>
+                                {{str2 | slice :3 :5}}<br>
+                                {{str2 | slice :7}}<br>
+                                {{str2 | slice :-3}}<br>
+                                {{str2 | slice :-3 : -2}}<br>
+                                {{str2 | slice :-10 : -2}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">配列のslice</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_code10" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code11" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{ary}}<br>
+                                {{ary | slice :3}}<br>
+                                {{ary | slice :3 :5}}<br>
+                                {{ary | slice :7}}<br>
+                                {{ary | slice :-3}}<br>
+                                {{ary | slice :-3 : -2}}<br>
+                                {{ary | slice :-10 : -2}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">number</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_syntax3" filename="構文" language="html"></app-code-block>
+                        <ul>
+                            <li>数値を桁区切りにして表示する</li>
+                            <li>引数を省略した場合、小数点以下3桁で値を丸める</li>
+                            <li>minIntに値よりも大きい桁数を指定した場合、不足した桁を0で補完する</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_code12" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code13" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{price}}<br>
+                                {{price | number}}<br>
+                                {{price | number :'5.0-2'}}<br>
+                                {{price | number :'1.0-0'}}<br>
+                            </div>
+                        </div>
+                        ※ ロケールは省略
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">currency</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_syntax4" filename="構文" language="html"></app-code-block>
+                        <ul>
+                            <li>symbol：通貨記号を利用するか（デフォルトはfalse）</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_code12" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code14" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{price | currency}}<br>
+                                {{price | currency :'JPY' :true}}<br>
+                                {{price | currency :'EUR' :true}}<br>
+                                {{price | currency :'JPY' :true :'1.0-1'}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">percent</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_syntax5" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code15" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code16" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{num | percent}}<br>
+                                {{num | percent :'1.0-1'}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">date</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_syntax6" filename="構文" language="html"></app-code-block>
+                        <ul>
+                            <li>引数formatの具体例はP99参照</li>
+                            <li>ロケールによって表示形式が変化する</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_code17" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code18" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{current}}<br>
+                                {{current | date}}<br>
+                                {{current | date :'medium'}}<br>
+                                {{current | date :'y MM dd (EEE)'}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">i18nPlural</div>
+                    <div class="unit-contents">
+                        i18n：Internationalization（国際化対応）のこと。Iとnの間に18文字あることが由来。<br>
+                        Plural：複数形<br>
+                        i18nPlural：値が単数か複数かで国際化対応 → 数値によって出力を切り替えるパイプ<br>
+                        <app-code-block messageId="chapter4_syntax7" filename="構文" language="html"></app-code-block>
+                        <ul>
+                            <li>map : 「'=値' : 'メッセージ'」 or 「'other' : 'メッセージ'」</li>
+                            <li>メッセージに元の数値を含める場合、#をプレースホルダーとして使用する</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_code19" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code20" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{0 | i18nPlural: messages}}<br>
+                                {{1 | i18nPlural: messages}}<br>
+                                {{2 | i18nPlural: messages}}<br>
+                                {{3 | i18nPlural: messages}}<br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">i18nSelect</div>
+                    <div class="unit-contents">
+                        文字列に応じて出力を切り替えるパイプ<br>
+                        <app-code-block messageId="chapter4_syntax8" filename="構文" language="html"></app-code-block>
+                        <ul>
+                            <li>map : 「'文字列' : 'メッセージ'」 or 「'other' : 'メッセージ'」</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_code21" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code22" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                {{members[0].sex | i18nSelect: sexMessages}}は{{members[0].name}}です。<br>
+                                {{members[1].sex | i18nSelect: sexMessages}}は{{members[1].name}}です。<br>
+                                {{members[2].sex | i18nSelect: sexMessages}}は{{members[2].name}}です。<br>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -22,10 +257,311 @@
         <div class="section" id="chapter-4-2">
             <div class="section-title">{{chapterService.getFormatedTitle(4, 2)}}</div>
             <div class="section-contents">
+                
                 <div class="unit">
-                    <div class="unit-title">基本</div>
+                    <div class="unit-title">ngIf - else</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        <app-code-block messageId="chapter4_syntax9" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code23" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code24" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <form>
+                                    <label for="show">表示／非表示</label>
+                                    <input id="show" name="show" type="checkbox" [(ngModel)]="show" />
+                                </form>
+                                <div *ngIf="show; else elseContent">
+                                    <p>変数showの値により表示／非表示が切り替わるエリア</p>
+                                </div>
+                                <ng-template #elseContent>
+                                    <h3 style="color:red">非表示中です。ng-templateの使い方は後述。then句は省略。</h3>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngSwitch</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_syntax10" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code25" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code26" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <form>
+                                    <select name="season" [(ngModel)]="season">
+                                        <option value="">四季を選択</option>
+                                        <option value="spring">春</option>
+                                        <option value="summer">夏</option>
+                                        <option value="autumn">秋</option>
+                                        <option value="winter">冬</option>
+                                    </select>
+                                </form>
+                                <div [ngSwitch]="season">
+                                    <span *ngSwitchCase="'spring'">春はあけぼの...</span>
+                                    <span *ngSwitchCase="'summer'">夏は夜...</span>
+                                    <span *ngSwitchCase="'autumn'">秋は夕暮れ...</span>
+                                    <span *ngSwitchCase="'winter'">冬はつとめて...</span>
+                                    <span *ngSwitchDefault>選択してください</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngFor</div>
+                    <div class="unit-contents">
+                        <app-code-block messageId="chapter4_syntax11" filename="構文" language="html"></app-code-block>
+                        ngForディレクティブの配下ではindexのような特殊変数を利用してループに関わる情報にアクセスできる。
+                        <app-code-block messageId="chapter4_code27" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code28" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <table class="table">
+                                    <tr>
+                                        <th>値</th>
+                                        <th>index</th>
+                                        <th>first</th>
+                                        <th>last</th>
+                                        <th>odd</th>
+                                        <th>even</th>
+                                    </tr>
+                                    <tr
+                                        *ngFor="let obj of data; index as i; first as f; last as l; odd as o; even as e;">
+                                        <td>{{obj}}</td>
+                                        <td>{{i}}</td>
+                                        <td>{{f ? '○' : '-'}}</td>
+                                        <td>{{l ? '○' : '-'}}</td>
+                                        <td>{{o ? '○' : '-'}}</td>
+                                        <td>{{e ? '○' : '-'}}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ng-container</div>
+                    <div class="unit-contents">
+                        DOMツリーには出力されない要素。ngForやngIFなどを利用する際に余計な要素を追加したくない場合に使用する。
+                        <app-code-block messageId="chapter4_code27" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code29" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <table class="table">
+                                    <tr>
+                                        <th>値</th>
+                                    </tr>
+                                    <ng-container *ngFor="let obj of data;">
+                                        <tr>
+                                            <td>{{obj}}</td>
+                                        </tr>
+                                    </ng-container>
+                                </table>
+                                <span style="color: red;">※ DOMを確認するとng-containerタグは存在しない</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngFor - トラッキング式</div>
+                    <div class="unit-contents">
+                        ・トラッキング式を使用しない場合<br>
+                        ngForディレクティブでは、ループ用配列の参照先を監視して要素の追加／削除を追跡しているため、
+                        配列に要素が追加された場合（追加ボタン）追加された要素だけDOMが更新されるが、
+                        値は同じデータが新しいインスタンスとして配列に格納されなおされる場合（更新ボタン）すべてのDOMが更新される
+                        <app-code-block messageId="chapter4_code30" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code31" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <ul>
+                                    <li *ngFor="let b of books">{{b.title}} ({{b.isbn}})</li>
+                                </ul>
+                                <button (click)="onAddClick()" style="margin-right: 2rem;">追加</button>
+                                <button (click)="onUpdateClick()">更新</button>
+                            </div>
+                        </div>
+                        ・トラッキング式を使用する場合<br>
+                        トラッキング式はngForによるオブジェクト追跡のためのキーを決める式。トラッキング式で指定するキーが同じなら参照が変わってもDOMを更新しない。<br>
+                        トラッキング式の条件
+                        <ul>
+                            <li>引数として、現在のインデックス/値 を受け取る（型は深く調べていないが本のany型よりもコード例のように適切に書いた方がよさそう）</li>
+                            <li>戻り値として、現在の項目を一意に識別する値を返す</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_code32" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code33" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <ul>
+                                    <li *ngFor="let b of books; trackBy: trackFn">{{b.title}} ({{b.isbn}})</li>
+                                </ul>
+                                <button (click)="onAddClick()" style="margin-right: 2rem;">追加</button>
+                                <button (click)="onUpdateClick()">更新</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">実践 - ページング機能</div>
+                    <div class="unit-contents">
+                        配列のsliceパイプとngForの組み合わせでページング機能を実装する
+                        <app-code-block messageId="chapter4_code" filename=".ts" language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                一旦スキップ
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngStyle</div>
+                    <div class="unit-contents">
+                        複数のスタイルを一度に着脱するための記法。
+                        <ul>
+                            <li>スタイル名はkebab-caseではなくcamelCaseを用いる。</li>
+                            <li>文字列形式ならkebab-caseも使用可。</li>
+                            <li>文字列形式なら「プロパティ名.単位」記法も使用可。</li>
+                        </ul>
+                        <app-code-block messageId="chapter4_syntax12" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code34" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code35" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <button (click)="back=!back">背景色</button>
+                                <button (click)="fore=!fore">文字色</button>
+                                <button (click)="space=!space">余白</button>
+                                <button (click)="bold=!bold">太字</button>
+                                <div [ngStyle]="styles">
+                                    <p>ngStyleディレクティブ</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngClass</div>
+                    <div class="unit-contents">
+                        複数のクラスを一度に着脱するための記法。<br>
+                        <app-code-block messageId="chapter4_syntax13" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code" filename=".ts" language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <button (click)="back=!back">背景色</button>
+                                <button (click)="fore=!fore">文字色</button>
+                                <button (click)="space=!space">余白</button>
+                                <div [ngClass]="'back'">
+                                    <p>ngClassディレクティブ</p>
+                                </div>
+                                <p style="color: red;">便利な使い方が難しく後回し。6.3.1項終わってからでもいい。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngPlural</div>
+                    <div class="unit-contents">
+                        値によって表示内容を変えるための記法。<br>
+                        表示内容を動的に組み立てる場合、表示内容が長い場合にはi18nPluralパイプよりも簡潔に記述可能。
+                        <app-code-block messageId="chapter4_syntax14" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code36" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <div [ngPlural]="0">
+                                    <ng-template ngPluralCase="=0">ゼロ</ng-template>
+                                    <ng-template ngPluralCase="=1">ワン</ng-template>
+                                    <ng-template ngPluralCase="other">オーバー</ng-template>
+                                </div>
+                                <div [ngPlural]="1">
+                                    <ng-template ngPluralCase="=0">ゼロ</ng-template>
+                                    <ng-template ngPluralCase="=1">ワン</ng-template>
+                                    <ng-template ngPluralCase="other">オーバー</ng-template>
+                                </div>
+                                <div [ngPlural]="2">
+                                    <ng-template ngPluralCase="=0">ゼロ</ng-template>
+                                    <ng-template ngPluralCase="=1">ワン</ng-template>
+                                    <ng-template ngPluralCase="other">オーバー</ng-template>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngTemplateOutlet</div>
+                    <div class="unit-contents">
+                        用意したテンプレートに値を渡して表示する記法。テンプレートのメソッド化のイメージ。<br>
+                        <app-code-block messageId="chapter4_syntax15" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_syntax16" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code37" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code38" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                <!-- テンプレート定義 -->
+                                <ng-template #myTemp let-isbn="isbn" let-title="title" let-price="price"
+                                    let-publisher="publisher">
+                                    <div>
+                                        <img src="http://www.wings.msn.to/books/{{isbn}}/{{isbn}}.jpg" alt="画像">
+                                        <ul>
+                                            <li>{{title}}</li>
+                                            <li>{{publisher}}発行</li>
+                                            <li>定価 {{price}}円</li>
+                                        </ul>
+                                    </div>
+                                </ng-template>
+                                <!-- フォーム -->
+                                <select name="temp" [(ngModel)]="temp">
+                                    <option *ngFor="let b of books2; let i = index" [value]="i">{{b.title}}</option>
+                                </select>
+                                <!-- テンプレート呼び出し -->
+                                <ng-container *ngTemplateOutlet="myTemp; context: books2[temp]"></ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ngComponentOutlet</div>
+                    <div class="unit-contents">
+                        コンポーネントを動的に表示する場合に使用する。<br>
+                        <app-code-block messageId="chapter4_syntax" filename="構文" language="html"></app-code-block>
+                        <app-code-block messageId="chapter4_code" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter4_code" filename=".html" language="html"></app-code-block>
+                        <div class="output-container">
+                            <span class="output-title">出力</span>
+                            <div>
+                                第５章学習後に記述
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
