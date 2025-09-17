@@ -1,0 +1,16 @@
+<div class="syntax-container">
+  <div class="syntax-header">
+    <span class="title-box">構文</span>
+    <span>{{title}}</span>
+  </div>
+  <div class="syntax-body">
+    <div class="syntax">
+      <pre><code>{{body}}</code></pre>
+    </div>
+    <ng-container *ngIf="content">
+      <div class="syntax-explain">
+        <ng-content></ng-content>
+      </div>
+    </ng-container>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+.syntax-container {
+    overflow: hidden;
+    border: 3px solid gray;
+    margin-bottom: 1rem;
+}
+
+.syntax-header {
+    padding: 0.5rem 1rem;
+    background-color: gray;
+    color: white;
+}
+
+.title-box {
+    font-weight: bold;
+    margin-right: 1rem;
+    padding: 0.1rem 1.5rem;
+    border: #3c3c3c 1px solid;
+    border-radius: 8px;
+    background-color: whitesmoke;
+    color: black;
+}
+
+.syntax-body {
+    padding: 1rem;
+    color: black;
+}
+
+pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.syntax {
+    font-family: 'Courier New', Courier, monospace;
+    padding: 0.5rem 1rem;
+}
+
+.syntax-explain {
+    border-top: 1px dashed gray;
+    margin-top: 1rem;
+    padding: 1rem 0 0 1rem;
+}

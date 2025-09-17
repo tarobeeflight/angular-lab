@@ -1,0 +1,22 @@
+<section>
+    <header>
+        <h3>
+            <!-- selectで.で指定すると、そのクラスを持つ要素が代入される -->
+            <ng-content select=".header"></ng-content>
+        </h3>
+    </header>
+    <div>
+        <h2>
+            <!-- selectでの指定が重複している場合、先頭のng-contentにのみ代入される -->
+            <ng-content select=".header"></ng-content>
+            <ng-content select=".attention"></ng-content>
+        </h2>
+        <!-- どのselectにも合致しない要素 -->
+         <ng-content></ng-content>
+    </div>
+    <footer>
+        <hr>
+        <!-- selectで.を用いず指定すると、その要素名を持つ要素が代入される -->
+        <ng-content select="small"></ng-content>
+    </footer>
+</section>
