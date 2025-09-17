@@ -9,10 +9,96 @@
         <div class="section" id="chapter-5-1">
             <div class="section-title">{{chapterService.getFormatedTitle(5, 1)}}</div>
             <div class="section-contents">
+
                 <div class="unit">
-                    <div class="unit-title">基本</div>
+                    <div class="unit-title">検証属性（自習）</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        フォーム要素にrequired属性やminlength属性などの検証属性を付与することで、フォーム要素への入力値をバリデーションチェックするHTML5標準機能<br>
+                        バリデーション正常だとフォーム要素にvalid疑似クラスを付与し、バリデーション異常だとinvalid疑似クラスを付与する
+                        <app-code-block messageId="chapter5_code1" filename=".html" language="html"></app-code-block>
+                        <app-code-block messageId="chapter5_code2" filename=".scss" language="css"></app-code-block>
+                        <app-output-block>
+                            <form class="normal-form">
+                                <div>
+                                    <label for="username">ユーザー名：</label>
+                                    <input type="text" id="username" name="username" required minlength="4">
+                                    <p>4文字以上で入力してください。</p>
+                                </div>
+                                <div>
+                                    <label for="email">メールアドレス：</label>
+                                    <input type="email" id="email" name="email" required>
+                                    <p>有効なメールアドレスを入力してください。</p>
+                                </div>
+                                <div>
+                                    <label for="password">パスワード：</label>
+                                    <input type="password" id="password" name="password" required
+                                        pattern="^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$">
+                                    <p>8文字以上で、半角英字と数字をそれぞれ1文字以上含めてください。</p>
+                                </div>
+                                <div>
+                                    <button type="submit">登録</button>
+                                </div>
+                            </form>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">テンプレート駆動型フォームの基本</div>
+                    <div class="unit-contents">
+                        テンプレート駆動型フォームは、X-WEBで使用しているモデル駆動型（リアクティブ）フォームの基礎となる仕組み。<br>
+                        AngularがHTML標準のフォーム要素を拡張しているため、入力値の取得だけでなく、フォーム状態の取得や検証結果の取得などが可能。<br>
+                        各機能については、5.2で例示する。
+                        <ul>
+                            <li>Formタグのテンプレート参照変数にngFormディレクティブを代入することで、フォーム情報にアクセス可能</li>
+                            <li>ngFormのsubmitイベントであるngSubmitを使用可能</li>
+                            <li>フォーム要素でngModelディレクティブを使用することで、フォーム要素への入力値がコンポーネントのプロパティに紐づけられる</li>
+                            <li>Angularが識別するために、フォーム要素にname属性を付与する必要がある</li>
+                            <li>フォーム要素のテンプレート参照変数にngModelディレクティブを代入することで、フォーム要素の情報にアクセス可能</li>
+                            <li>検証属性の結果をコンポーネント側で取得可能（以下の構文参照）</li>
+                        </ul>
+                        <app-code-block messageId="chapter5_code13" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm="ngForm" (ngSubmit)="show()">
+                                <!-- メールアドレス -->
+                                <div>
+                                    <label for="mail">メールアドレス：</label><br>
+                                    <input id="mail" name="mail" type="email" [(ngModel)]="user.mail" #mail="ngModel"
+                                        required email>
+                                    <span *ngIf="mail.errors?.['required']">メールアドレスは必須です。</span>
+                                    <span *ngIf="mail.errors?.['email']">メールアドレスを正しい形式で入力してください。</span>
+                                </div>
+                                <!-- パスワード -->
+                                <div>
+                                    <label for="passwd">パスワード：</label><br>
+                                    <input id="passwd" name="passwd" type="password" [(ngModel)]="user.passwd"
+                                        #passwd="ngModel" required minlength="6">
+                                    <span *ngIf="passwd.errors?.['required']">パスワードは必須です。</span>
+                                    <span *ngIf="passwd.errors?.['minlength']">パスワードは6文字以上で入力してください。</span>
+                                </div>
+                                <!-- 名前 -->
+                                <div>
+                                    <label for="name">名前（漢字）：</label><br>
+                                    <input id="name" name="name" type="text" [(ngModel)]="user.name" #name="ngModel"
+                                        required minlength="3" maxlength="10">
+                                    <span *ngIf="name.errors?.['required']">名前（漢字）は必須です。</span>
+                                    <span *ngIf="name.errors?.['minlength']">名前（漢字）は3文字以上で入力してください。</span>
+                                    <span *ngIf="name.errors?.['maxlength']">名前（漢字）は10文字以内で入力してください。</span>
+                                </div>
+                                <!-- 備考 -->
+                                <div>
+                                    <label for="memo">備考：</label><br>
+                                    <textarea id="memo" name="memo" rows="5" cols="30" [(ngModel)]="user.memo"
+                                        #memo="ngModel" required maxlength="10"></textarea>
+                                    <span *ngIf="memo.errors?.['maxlength']">備考は10文字以内で入力してください。</span>
+                                </div>
+                                <!-- 送信ボタン -->
+                                <div>
+                                    <input type="submit" value="送信" [disabled]="myForm.invalid">
+                                </div>
+                                <pre>{{myForm.value | json}}</pre>
+                            </form>
+                        </app-output-block>
                     </div>
                 </div>
             </div>
@@ -22,10 +108,263 @@
         <div class="section" id="chapter-5-2">
             <div class="section-title">{{chapterService.getFormatedTitle(5, 2)}}</div>
             <div class="section-contents">
+
                 <div class="unit">
-                    <div class="unit-title">基本</div>
+                    <div class="unit-title">検証属性単位でのエラーの有無 - errors</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        <app-syntax-block messageId="chapter5_syntax1" title="errors">
+                            <app-syntax-explain>errorsでアクセスすると、trueでないときはfalseではなくnullやundefinedになる</app-syntax-explain>
+                        </app-syntax-block>
+                        <app-code-block messageId="chapter5_code3" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <label for="mail1">メールアドレス：</label><br>
+                            <input id="mail1" name="mail1" type="email" [(ngModel)]="user.mail" #mail1="ngModel"
+                                required email>
+                            <p>required : {{toString(mail1.errors?.['required'])}}</p>
+                            <p>email : {{toString(mail1.errors?.['email'])}}</p>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">検証属性単位でのエラーの有無 - hasError</div>
+                    <div class="unit-contents">
+                        <app-syntax-block messageId="chapter5_syntax2" title="hasError">
+                            <app-syntax-explain>hasErrorでアクセスすると、trueでないときはfalseになる</app-syntax-explain>
+                        </app-syntax-block>
+                        <app-code-block messageId="chapter5_code4" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <label for="mail2">メールアドレス：</label><br>
+                            <input id="mail2" name="mail2" type="email" [(ngModel)]="user.mail" #mail2="ngModel"
+                                required email>
+                            <p>required : {{toString(mail2.hasError('required'))}}</p>
+                            <p>email : {{toString(mail2.hasError('email'))}}</p>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">入力項目単位でのエラーの有無</div>
+                    <div class="unit-contents">
+                        <app-syntax-block messageId="chapter5_syntax3"
+                            title="検証属性に関わらず、特定の項目に検証エラーがあるか確認"></app-syntax-block>
+                        <app-code-block messageId="chapter5_code5" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <label for="mail3">メールアドレス：</label><br>
+                            <input id="mail3" name="mail3" type="email" [(ngModel)]="user.mail" #mail3="ngModel"
+                                required email>
+                            <p>valid : {{toString(mail3.valid)}}</p>
+                            <p>invalid : {{toString(mail3.invalid)}}</p>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">フォーム単位でのエラーの有無</div>
+                    <div class="unit-contents">
+
+                        <app-syntax-block messageId="chapter5_syntax4" title="フォーム全体で検証エラーがあるか確認"></app-syntax-block>
+                        <app-code-block messageId="chapter5_code6" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm4="ngForm">
+                                <div>
+                                    <label for="mail4">メールアドレス：</label><br>
+                                    <input id="mail4" name="mail4" type="email" [(ngModel)]="user.mail" #mail4="ngModel"
+                                        required email>
+                                </div>
+                                <div>
+                                    <label for="passwd4">パスワード（6文字以上）：</label><br>
+                                    <input id="passwd4" name="passwd4" type="password" [(ngModel)]="user.passwd"
+                                        #passwd4="ngModel" required minlength="6">
+                                </div>
+                            </form>
+                            <p>valid : {{toString(myForm4.valid)}}</p>
+                            <p>invalid : {{toString(myForm4.invalid)}}</p>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">入力項目の値の取得</div>
+                    <div class="unit-contents">
+                        ngModelで紐づけた変数で取得する以外にも以下の方法で入力項目の値を取得可能
+                        <app-syntax-block messageId="chapter5_syntax5" title=""></app-syntax-block>
+                        <app-code-block messageId="chapter5_code7" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <label for="mail5">メールアドレス：</label><br>
+                            <input id="mail5" name="mail5" type="email" [(ngModel)]="user.mail" #mail5="ngModel"
+                                required email>
+                            <pre>value：{{mail5.value}}</pre>
+                            <pre>ngModelで紐づけた変数：{{user.mail}}</pre>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">フォーム全体の値の取得</div>
+                    <div class="unit-contents">
+                        <app-syntax-block messageId="chapter5_syntax6" title=""></app-syntax-block>
+                        <app-code-block messageId="chapter5_code8" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm6="ngForm">
+                                <div>
+                                    <label for="mail6">メールアドレス：</label><br>
+                                    <input id="mail6" name="mail6" type="email" [(ngModel)]="user.mail" #mail6="ngModel"
+                                        required email>
+                                </div>
+                                <div>
+                                    <label for="passwd6">パスワード（6文字以上）：</label><br>
+                                    <input id="passwd6" name="passwd6" type="password" [(ngModel)]="user.passwd"
+                                        #passwd6="ngModel" required minlength="6">
+                                </div>
+                            </form>
+                            <pre>{{myForm6.value | json}}</pre>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">入力の有無の取得</div>
+                    <div class="unit-contents">
+                        フォームもしくは入力要素に変更があったかを検知可能
+                        <app-syntax-block messageId="chapter5_syntax7" title=""></app-syntax-block>
+                        <app-code-block messageId="chapter5_code9" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm7="ngForm">
+                                <div>
+                                    <label for="mail7">メールアドレス：</label><br>
+                                    <input id="mail7" name="mail7" type="email" [(ngModel)]="user.mail" #mail7="ngModel"
+                                        required email>
+                                </div>
+                                <div>
+                                    <label for="passwd7">パスワード（6文字以上）：</label><br>
+                                    <input id="passwd7" name="passwd7" type="password" [(ngModel)]="user.passwd"
+                                        #passwd7="ngModel" required minlength="6">
+                                </div>
+                            </form>
+                            <br>
+                            <p>フォーム</p>
+                            <p>pristine : {{myForm7.pristine}}</p>
+                            <p>dirty : {{myForm7.dirty}}</p>
+                            <p>touched : {{myForm7.touched}}</p>
+                            <p>untouched : {{myForm7.untouched}}</p>
+                            <br>
+                            <p>メール</p>
+                            <p>pristine : {{mail7.pristine}}</p>
+                            <p>dirty : {{mail7.dirty}}</p>
+                            <p>touched : {{mail7.touched}}</p>
+                            <p>untouched : {{mail7.untouched}}</p>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">サブミット済みかの取得</div>
+                    <div class="unit-contents">
+                        <app-syntax-block messageId="chapter5_syntax8" title=""></app-syntax-block>
+                        <app-code-block messageId="chapter5_code10" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm8="ngForm">
+                                <input type="submit" value="送信">
+                            </form>
+                            <br>
+                            <p>submitted : {{myForm8.submitted}}</p>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">検証エラー時のスタイル</div>
+                    <div class="unit-contents">
+                        Angularはフォーム要素の検証状態に応じて、以下のスタイルクラスを自動的に付与する<br>
+                        これらを利用してフォームの検証状態に合わせたスタイルを付与することが可能
+                        <ul>
+                            <li> ng-valid ：入力値が妥当である</li>
+                            <li> ng-invalid ：入力値が不正である</li>
+                            <li> ng-pristine：入力値が初期値から変更されていない</li>
+                            <li> ng-dirty ：入力値が初期値から変更された</li>
+                            <li> ng-touched ：フォーム要素にフォーカスが当たったことがある</li>
+                            <li>ng-untouched：フォーム要素にフォーカスが当たったことがない</li>
+                            <li>ng-submitted：フォームがサブミットされた（&lt;form&gt;要素のみ）</li>
+                        </ul>
+                        <app-code-block messageId="chapter5_code11" filename=".html" language="html"></app-code-block>
+                        <app-code-block messageId="chapter5_code12" filename=".scss" language="css"></app-code-block>
+                        <app-output-block>
+                            <form #myForm9="ngForm">
+                                <div>
+                                    <label for="mail9">メールアドレス：</label><br>
+                                    <input id="mail9" name="mail9" type="email" [(ngModel)]="user.mail" #mail9="ngModel"
+                                        required email>
+                                </div>
+                                <div>
+                                    <label for="passwd9">パスワード（6文字以上）：</label><br>
+                                    <input id="passwd9" name="passwd9" type="password" [(ngModel)]="user.passwd"
+                                        #passwd9="ngModel" required minlength="6">
+                                </div>
+                            </form>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">ラジオボタン</div>
+                    <div class="unit-contents">
+                        ngModelディレクティブ、name属性にはすべてのラジオボタンで同じ値を指定する
+                        <app-code-block messageId="chapter5_code14" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter5_code15" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm10="ngForm">
+                                <ng-container *ngFor="let item of data['哺乳類']; index as i">
+                                    <label>
+                                        <input type="radio" name="animal" [(ngModel)]="selected" [value]="item.value"
+                                            [checked]="selected === item.value" (change)="radioShow(i)">{{item.label}}
+                                    </label><br>
+                                </ng-container>
+                            </form>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">チェックボックス</div>
+                    <div class="unit-contents">
+                        name属性の値は個々のチェックボックスで一意でないといけない
+                        <app-code-block messageId="chapter5_code16" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter5_code17" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm11="ngForm">
+                                <ng-container *ngFor="let item of data['爬虫類']; index as i">
+                                    <label>
+                                        <input type="checkbox" name="animal{{i}}" [(ngModel)]="data['爬虫類'][i].selected"
+                                            [value]="item.value" (change)="checkShow()">{{item.label}}
+                                    </label><br>
+                                </ng-container>
+                            </form>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">選択ボックス</div>
+                    <div class="unit-contents">
+                        オプショングループも設定している。dataにstring型の変数groupでアクセスできるようにインデックスシグネチャで型定義している。
+                        <app-code-block messageId="chapter5_code18" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter5_code19" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form #myForm12="ngForm">
+                                <select name="animal2" [(ngModel)]="selected2" (change)="selectShow()">
+                                    <option value="">ペットを選択してください</option>
+                                    <optgroup *ngFor="let group of keys(data)" label="{{group}}">
+                                        <option *ngFor="let item of data[group]" [value]="item.value"
+                                            [disabled]="item.disabled" [selected]="item.value === selected2">
+                                            {{item.label}}</option>
+                                    </optgroup>
+                                </select>
+                            </form>
+                        </app-output-block>
                     </div>
                 </div>
             </div>
@@ -38,7 +377,7 @@
                 <div class="unit">
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        5.2で学習したことの組み合わせ例なので、一旦割愛。
                     </div>
                 </div>
             </div>
@@ -48,15 +387,65 @@
         <div class="section" id="chapter-5-4">
             <div class="section-title">{{chapterService.getFormatedTitle(5, 4)}}</div>
             <div class="section-contents">
+
                 <div class="unit">
-                    <div class="unit-title">基本</div>
+                    <div class="unit-title">全体像</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        <app-code-block messageId="chapter5_code20" filename=".ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter5_code21" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            <form [formGroup]="myFormRe" (ngSubmit)="reactiveShow()">
+                                <!-- メールアドレス -->
+                                <div>
+                                    <label for="mailRe">メールアドレス：</label><br>
+                                    <input id="mailRe" name="mailRe" type="email" [formControl]="mailRe">
+                                    <span *ngIf="mail.errors?.['required']">メールアドレスは必須です。</span>
+                                    <span *ngIf="mail.errors?.['email']">メールアドレスを正しい形式で入力してください。</span>
+                                </div>
+                                <!-- パスワード -->
+                                <div>
+                                    <label for="passwdRe">パスワード：</label><br>
+                                    <input id="passwdRe" name="passwdRe" type="password" [formControl]="passwdRe">
+                                    <span *ngIf="passwd.errors?.['required']">パスワードは必須です。</span>
+                                    <span *ngIf="passwd.errors?.['minlength']">パスワードは6文字以上で入力してください。</span>
+                                </div>
+                                <!-- 名前 -->
+                                <div>
+                                    <label for="nameRe">名前（漢字）：</label><br>
+                                    <input id="nameRe" name="nameRe" type="text" [formControl]="nameRe">
+                                    <span *ngIf="name.errors?.['required']">名前（漢字）は必須です。</span>
+                                    <span *ngIf="name.errors?.['minlength']">名前（漢字）は3文字以上で入力してください。</span>
+                                    <span *ngIf="name.errors?.['maxlength']">名前（漢字）は10文字以内で入力してください。</span>
+                                </div>
+                                <!-- 備考 -->
+                                <div>
+                                    <label for="memoRe">備考：</label><br>
+                                    <textarea id="memoRe" name="memoRe" rows="5" cols="30"
+                                        [formControl]="memoRe"></textarea>
+                                    <span *ngIf="memo.errors?.['maxlength']">備考は10文字以内で入力してください。</span>
+                                </div>
+                                <!-- 送信ボタン -->
+                                <div>
+                                    <input type="submit" value="送信" [disabled]="myFormRe.invalid">
+                                </div>
+                            </form>
+                        </app-output-block>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">FormControl</div>
+                    <div class="unit-contents">
+                        <app-syntax-block messageId="chapter5_syntax8" title=""></app-syntax-block>
+                        <app-code-block messageId="chapter5_code" filename=".ts" language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter5_code" filename=".html" language="html"></app-code-block>
+                        <app-output-block>
+                            「全体像」で全て記載しているので割愛
+                        </app-output-block>
                     </div>
                 </div>
             </div>
         </div>
-
-        
     </div>
 </div>

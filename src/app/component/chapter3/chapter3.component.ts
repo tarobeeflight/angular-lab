@@ -5,13 +5,16 @@ import { CodeBlockComponent } from '../common/code-block/code-block.component';
 import { MessageService } from '../../service/common/message.service';
 import { MokujiComponent } from '../common/mokuji/mokuji.component';
 import { ChapterSectionService } from '../../service/common/chapter-section.service';
+import { SyntaxBlockComponent } from '../common/syntax-block/syntax-block.component';
+import { SyntaxExplainComponent } from '../common/syntax-explain/syntax-explain.component';
+import { OutputBlockComponent } from '../common/output-block/output-block.component';
 
 @Component({
   selector: 'app-chapter3',
   standalone: true,
   // 双方向バインディングのためにFormsModuleをインポート
   // スタンドアロン構成のためモジュールは存在しないので各コンポーネントに直接インポート
-  imports: [FormsModule, MokujiComponent, CodeBlockComponent],
+  imports: [FormsModule, MokujiComponent, SyntaxBlockComponent, SyntaxExplainComponent, OutputBlockComponent, CodeBlockComponent],
   templateUrl: './chapter3.component.html',
   styleUrl: './chapter3.component.scss'
 })

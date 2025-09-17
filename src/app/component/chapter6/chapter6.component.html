@@ -1,1 +1,285 @@
-<p>chapter6 works!</p>
+<!-- 第６章 コンポーネント開発 -->
+<div class="chapter">
+    <div class="chapter-title">{{chapterService.getFormatedTitle(6, 0)}}</div>
+    <div class="chapter-contents">
+        <!-- 目次 -->
+        <app-mokuji [chapter]="6"></app-mokuji>
+
+        <!-- 6.1 複数コンポーネントの連携 -->
+        <div class="section" id="chapter-6-1">
+            <div class="section-title">{{chapterService.getFormatedTitle(6, 1)}}</div>
+            <div class="section-contents">
+                <div class="unit">
+                    <div class="unit-title">&#64;Inputデコレーター</div>
+                    <div class="unit-contents">
+                        <app-syntax-block messageId="chapter6_syntax1" title="データを受け取る側（子コンポーネント）">
+                            <app-syntax-explain>&#64;Inputの引数でプロパティ名と異なる属性名を指定可能。省略した場合、プロパティ名と同じになる。</app-syntax-explain>
+                        </app-syntax-block>
+                        <app-syntax-block messageId="chapter6_syntax2" title="データを渡す側（親コンポーネント）"></app-syntax-block>
+                        <app-code-block messageId="chapter6_code1" filename="detail-book.component.ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter6_code2" filename="detail-book.component.html"
+                            language="html"></app-code-block>
+                        <app-code-block messageId="chapter6_code3" filename="chapter6.component.ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter6_code4" filename="chapter6.component.html"
+                            language="html"></app-code-block>
+                        <app-output-block>
+                            <div *ngFor="let book of books">
+                                <div>
+                                    <a href="" (click)="onclick($event, book)">{{book.title}}</a>
+                                </div>
+                            </div>
+                            <hr>
+                            <app-detail-book [item]="selected"></app-detail-book>
+                        </app-output-block>
+                    </div>
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">&#64;Outputデコレーター</div>
+                <div class="unit-contents">
+                    <app-syntax-block messageId="chapter6_syntax3" title="データを送る側（子コンポーネント）">
+                        <app-syntax-explain>&#64;Outputの引数でプロパティ名と異なる属性名を指定可能。省略した場合、プロパティ名と同じになる。</app-syntax-explain>
+                    </app-syntax-block>
+                    <app-syntax-block messageId="chapter6_syntax4" title="データを受け取る側（親コンポーネント）"></app-syntax-block>
+                    <app-code-block messageId="chapter6_code5" filename="edit-book.component.ts"
+                        language="typescript"></app-code-block>
+                    <app-code-block messageId="chapter6_code6" filename="edit-book.component.html"
+                        language="html"></app-code-block>
+                    <app-code-block messageId="chapter6_code7" filename="chapter6.component.ts"
+                        language="typescript"></app-code-block>
+                    <app-code-block messageId="chapter6_code8" filename="chapter6.component.html"
+                        language="html"></app-code-block>
+                    <app-output-block>
+                        <div *ngFor="let book of books">
+                            <div>
+                                <a href="" (click)="onclick2($event, book)">{{book.title}}</a>
+                            </div>
+                        </div>
+                        <hr>
+                        <app-edit-book [item]="selected2" (edited)="onEdited($event)"></app-edit-book>
+                    </app-output-block>
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">テンプレート参照変数による子コンポーネントの参照</div>
+                <div class="unit-contents">
+                    見たことないから割愛
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">モジュールの分離</div>
+                <div class="unit-contents">
+                    standaloneを採用しているので割愛
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6.2 コンポーネントのライフサイクル -->
+    <div class="section" id="chapter-6-2">
+        <div class="section-title">{{chapterService.getFormatedTitle(6, 2)}}</div>
+        <div class="section-contents">
+            <div class="unit">
+                <div class="unit-title">ライフサイクルメソッドの順序と働き</div>
+                <div class="unit-contents">
+                    <div class="life-cycle">
+                        <div class="life-cycle-node">コンポーネントの生成</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">コンストラクター</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngOnChanges</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngOnInit</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngDoCheck</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngAfterContentInit</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngAfterContentChecked</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngAfterViewInit</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngAfterViewChecked</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">ngOnDestroyed</div>
+                        <div class="life-cycle-arrow">↓</div>
+                        <div class="life-cycle-node">コンポーネントの破棄</div>
+                    </div>
+
+                    <app-code-block messageId="chapter6_code9" filename="chapter6-child1.component.ts"
+                        language="typescript"></app-code-block>
+                    <app-code-block messageId="chapter6_code10" filename="chapter6-child1.component.html"
+                        language="html"></app-code-block>
+                    <app-code-block messageId="chapter6_code11" filename="chapter6.component.ts"
+                        language="typescript"></app-code-block>
+                    <app-code-block messageId="chapter6_code12" filename="chapter6.component.html"
+                        language="html"></app-code-block>
+                    <app-output-block>
+                        <div>
+                            <label>表示/非表示
+                                <input type="checkbox" (change)="onchange()" checked>
+                            </label>
+                        </div>
+                        <app-chapter6-child1 [time]="current" *ngIf="show"></app-chapter6-child1>
+                        ※順序はログから確認する
+                        <hr>
+                        <div>
+                            <p>ngAfterViewCheckedの検証</p>
+                            <app-chapter6-child2 [index]="1"></app-chapter6-child2>
+                            <app-chapter6-child2 [index]="2"></app-chapter6-child2>
+                            <app-chapter6-child2 [index]="3"></app-chapter6-child2>
+                            完成：{{poems[0]}} {{poems[1]}} {{poems[2]}}
+                        </div>
+                    </app-output-block>
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">ngOnInit / ngOnDestoroy</div>
+                <div class="unit-contents">
+                    <ul>
+                        <li>
+                            <p>ngOnInit</p>
+                            <p>入力値（&#64;Input）が処理された後、コンポーネントの初期化時に呼び出される</p>
+                            <p>コンストラクタでは依存性注入のみ行い、その他の初期化処理はngOnInitで行うようにする</p>
+                        </li>
+                        <li>
+                            <p>ngOnDestoroy</p>
+                            <p>コンポーネントが破棄される時に呼び出される</p>
+                            <p>コンポーネントで利用したリソースの後始末を行う</p>
+                        </li>
+                    </ul>
+                    本ビューに配置された子コンポーネントを取得するためのデコレーター
+                    <app-code-block messageId="chapter6_syntax" filename=".ts" language="typescript"></app-code-block>
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">ngOnChanges</div>
+                <div class="unit-contents">
+                    <p>&#64;Input経由で入力値が設定/再設定されたときに呼び出される</p>
+                    <p>ngOnChangesメソッドは、現在のプロパティ値と変更前のプロパティ値にアクセスできるよう、引数としてSimpleChangesオブジェクトを受け取る</p>
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">ngAfterViewInit / ngAfterViewChecked</div>
+                <div class="unit-contents">
+                    <ul>
+                        <li>
+                            <p>ngAfterViewInit</p>
+                            <p>子コンポーネントも含めて、ビューが初期化されたタイミングで１回だけ呼び出される</p>
+                            <p>子コンポーネントに対して操作する場合は、このライフサイクルメソッド以降でないといけない</p>
+                            <p>ビュー処理が完了後に動くメソッドなので、このメソッド内でビューに変更を加えるとエラーが発生する。</p>
+                            <p>setTimeOutメソッドなどを使用して非同期でビューを更新すると、ビュー更新処理が次の更新サイクルに持ち越されるためエラーを回避できる</p>
+                        </li>
+                        <li>
+                            <p>ngAfterViewChecked</p>
+                            <p>子コンポーネントも含めて、ビューが更新されたタイミングで毎回呼び出される</p>
+                            <p>注意事項はngAfterViewInitと同様</p>
+                        </li>
+                    </ul>
+                    子コンポーネントや、テンプレート参照変数がついた要素を取得するには、&#64;ViewChild / &#64;ViewChildrenデコレータを使用する
+                    <app-syntax-block messageId="chapter6_syntax5"
+                        title="@ViewChild / @ViewChildren"></app-syntax-block>
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">ng-content（前提知識）</div>
+                <div class="unit-contents">
+                    <p>呼び出し先のビューに&lt;ng-content&gt;を記載すると、呼び出し元で指定したコンテンツ（innerHTML）を埋め込むことが可能</p>
+                    <app-output-block>
+                        <app-chapter6-child3>
+                            <span class="header">あなたもWINGSプロジェクトに参加しませんか？</span>
+                            <span class="attention">ただいま、メンバー募集中！</span>
+                            <p>興味のある方は、WINGSプロジェクト採用担当まで、メールでご連絡ください。</p>
+                            <!-- 呼び出し先のselect指定に合致する要素が複数ある場合（今回はsmall要素）、記述順に全て代入される -->
+                            <small>連絡先：webmaster&#64;wings.msn.to</small>
+                            <small>（担当：山田）</small>
+                        </app-chapter6-child3>
+                    </app-output-block>
+                </div>
+            </div>
+
+            <div class="unit">
+                <div class="unit-title">ngAfterContentInit / ngAfterContentChecked</div>
+                <div class="unit-contents">
+                    <ul>
+                        <li>
+                            <p>ngAfterContentInit</p>
+                            <p>外部コンテンツを初期化したときに１回だけ呼び出される</p>
+                            <p>todo</p>
+                        </li>
+                        <li>
+                            <p>ngAfterContentChecked</p>
+                            <p>外部コンテンツの変更をチェックしたタイミングで毎回呼び出される</p>
+                            <p>注意事項はngAfterContentInitと同様</p>
+                        </li>
+                    </ul>
+                    todo : デコレーターの構文
+                    <app-output-block>
+                        <app-chapter6-child4>
+                            <app-chapter6-child4-child1></app-chapter6-child4-child1>
+                        </app-chapter6-child4>
+                    </app-output-block>
+                </div>
+            </div>
+
+            todo : 全体的にコードを表示することをやっていない。
+
+            <div class="unit">
+                <div class="unit-title">ngDoCheck</div>
+                <div class="unit-contents">
+                    <p>P.384のコラムでちょろっと紹介するだけっぽい</p>
+                    <p></p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 6.3 コンポーネントのスタイル定義 -->
+    <div class="section" id="chapter-6-3">
+        <div class="section-title">{{chapterService.getFormatedTitle(6, 3)}}</div>
+        <div class="section-contents">
+            <div class="unit">
+                <div class="unit-title">基本</div>
+                <div class="unit-contents">
+                    優先度が低いため割愛
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6.4 アニメーション機能 -->
+    <div class="section" id="chapter-6-4">
+        <div class="section-title">{{chapterService.getFormatedTitle(6, 4)}}</div>
+        <div class="section-contents">
+            <div class="unit">
+                <div class="unit-title">基本</div>
+                <div class="unit-contents">
+                    優先度が低いため割愛
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6.5 コンポーネントのその他の話題 -->
+    <div class="section" id="chapter-6-5">
+        <div class="section-title">{{chapterService.getFormatedTitle(6, 5)}}</div>
+        <div class="section-contents">
+            <div class="unit">
+                <div class="unit-title">基本</div>
+                <div class="unit-contents">
+                    優先度が低いため割愛
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

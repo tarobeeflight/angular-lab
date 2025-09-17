@@ -1,0 +1,16 @@
+.normal-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.normal-form input:invalid {
+    border: 2px solid red;
+}
+
+.normal-form input:valid {
+    border: 2px solid green;
+}
+
+input.ng-dirty.ng-invalid {
+    background-color: #e49b9b;
+}

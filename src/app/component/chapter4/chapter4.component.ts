@@ -4,11 +4,14 @@ import { CodeBlockComponent } from '../common/code-block/code-block.component';
 import { MokujiComponent } from '../common/mokuji/mokuji.component';
 import { ChapterSectionService } from '../../service/common/chapter-section.service';
 import { CurrencyPipe, DatePipe, DecimalPipe, I18nPluralPipe, I18nSelectPipe, JsonPipe, LowerCasePipe, PercentPipe, SlicePipe, TitleCasePipe, UpperCasePipe, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, CommonModule } from '@angular/common';
+import { SyntaxBlockComponent } from '../common/syntax-block/syntax-block.component';
+import { SyntaxExplainComponent } from '../common/syntax-explain/syntax-explain.component';
+import { OutputBlockComponent } from '../common/output-block/output-block.component';
 
 @Component({
   selector: 'app-chapter4',
   standalone: true,
-  imports: [FormsModule, CodeBlockComponent, MokujiComponent, SlicePipe, LowerCasePipe, UpperCasePipe, TitleCasePipe, JsonPipe, DecimalPipe, CurrencyPipe, PercentPipe, DatePipe, I18nPluralPipe, I18nSelectPipe, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, CommonModule],
+  imports: [FormsModule, SyntaxBlockComponent, SyntaxExplainComponent, OutputBlockComponent, CodeBlockComponent, MokujiComponent, SlicePipe, LowerCasePipe, UpperCasePipe, TitleCasePipe, JsonPipe, DecimalPipe, CurrencyPipe, PercentPipe, DatePipe, I18nPluralPipe, I18nSelectPipe, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, CommonModule],
   templateUrl: './chapter4.component.html',
   styleUrl: './chapter4.component.scss',
 })
