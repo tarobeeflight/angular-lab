@@ -1,17 +1,12 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
-import { CodeBlockComponent } from '../common/code-block/code-block.component';
-import { MokujiComponent } from '../common/mokuji/mokuji.component';
 import { ChapterSectionService } from '../../service/common/chapter-section.service';
-import { JsonPipe, NgIf, CommonModule } from '@angular/common';
-import { SyntaxBlockComponent } from '../common/syntax-block/syntax-block.component';
-import { SyntaxExplainComponent } from '../common/syntax-explain/syntax-explain.component';
-import { OutputBlockComponent } from '../common/output-block/output-block.component';
+import { LayoutModule } from '../../module/layout/layout.module';
 
 @Component({
   selector: 'app-chapter5',
   standalone: true,
-  imports: [FormsModule, SyntaxBlockComponent, SyntaxExplainComponent, OutputBlockComponent, CodeBlockComponent, MokujiComponent, NgIf, JsonPipe, CommonModule, ReactiveFormsModule],
+  imports: [FormsModule, ReactiveFormsModule, LayoutModule],
   templateUrl: './chapter5.component.html',
   styleUrl: './chapter5.component.scss'
 })

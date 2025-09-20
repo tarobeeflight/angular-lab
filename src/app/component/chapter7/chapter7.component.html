@@ -12,7 +12,25 @@
                 <div class="unit">
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        <app-code-block messageId="chapter7_code1" filename="book.service.ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter7_code2" filename="chapter7.component.ts"
+                            language="typescript"></app-code-block>
+                        <app-code-block messageId="chapter7_code3" filename="chapter7.component.html"
+                            language="html"></app-code-block>
+                        <app-output-block>
+                            <table class="table">
+                                <tr>
+                                    <th>ISBNコード</th><th>書名</th><th>価格</th><th>出版社</th>
+                                </tr>
+                                <tr *ngFor="let b of books">
+                                    <td>{{b.isbn}}</td>
+                                    <td>{{b.title}}</td>
+                                    <td>{{b.price}}円</td>
+                                    <td>{{b.publisher}}</td>
+                                </tr>
+                            </table>
+                        </app-output-block>
                     </div>
                 </div>
             </div>
@@ -25,7 +43,7 @@
                 <div class="unit">
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        必要に迫られたらやるので割愛
                     </div>
                 </div>
             </div>
@@ -38,7 +56,7 @@
                 <div class="unit">
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        必要に迫られたらやるので割愛
                     </div>
                 </div>
             </div>
@@ -51,7 +69,12 @@
                 <div class="unit">
                     <div class="unit-title">基本</div>
                     <div class="unit-contents">
-                        <!-- todo -->
+                        <app-output-block>
+                            <form>
+                                <input type="button" (click)="onclick()" value="送信">
+                            </form>
+                            <div><pre>{{books | json}}</pre></div>
+                        </app-output-block>
                     </div>
                 </div>
             </div>

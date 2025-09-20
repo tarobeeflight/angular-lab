@@ -15,11 +15,12 @@ import { Chapter6Child4Child1Component } from './chapter6-child4/chapter6-child4
 import { SyntaxBlockComponent } from '../common/syntax-block/syntax-block.component';
 import { OutputBlockComponent } from '../common/output-block/output-block.component';
 import { SyntaxExplainComponent } from '../common/syntax-explain/syntax-explain.component';
+import { LayoutModule } from '../../module/layout/layout.module';
 
 @Component({
   selector: 'app-chapter6',
   standalone: true,
-  imports: [FormsModule, SyntaxBlockComponent, SyntaxExplainComponent, CodeBlockComponent, OutputBlockComponent, MokujiComponent, NgFor, DetailBookComponent, EditBookComponent, Chapter6Child1Component, Chapter6Child2Component, Chapter6Child3Component, Chapter6Child4Component, Chapter6Child4Child1Component, NgIf],
+  imports: [LayoutModule, DetailBookComponent, EditBookComponent, Chapter6Child1Component, Chapter6Child2Component, Chapter6Child3Component, Chapter6Child4Component, Chapter6Child4Child1Component],
   templateUrl: './chapter6.component.html',
   styleUrl: './chapter6.component.scss'
 })
