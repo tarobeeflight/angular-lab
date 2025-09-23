@@ -932,7 +932,11 @@ ngOnDestroy(): void {
     //               第７章               //
     //-----------------------------------//
     // 構文
-    'chapter7_syntax1': `a`,
+    'chapter7_syntax1': `Httpサービス.get<レスポンスの型>('URL').subscribe(
+    response => {
+        処理
+    }
+);`,
     'chapter7_syntax2': `a`,
     'chapter7_syntax3': `a`,
     'chapter7_syntax4': `a`,
@@ -1003,9 +1007,69 @@ ngOnInit(): void {
         <td>{{b.publisher}}</td>
     </tr>
 </table>`,
-    'chapter7_code4': `a`,
-    'chapter7_code5': `a`,
-    'chapter7_code': `a`,
+    'chapter7_code4': `npm install angular-in-memory-web-api@0.17.0 --save`,
+    'chapter7_code5': `export class BooksData implements InMemoryDbService {
+    createDb(reqInfo?: RequestInfo): {} | Observable<{}> | Promise<{}> {
+        const books: Book[] = [
+            {
+                isbn: '978-4-7741-8411-1',
+                title: '改訂新版JavaScript本格入門',
+                price: 2980,
+                publisher: '技術評論社',
+            },
+            {
+                isbn: '978-4-7980-4853-6',
+                title: 'はじめてのAndroidアプリ開発 第2版',
+                price: 3200,
+                publisher: '秀和システム',
+            },
+            {
+                isbn: '978-4-7741-8030-4',
+                title: '[改訂新版]Javaポケットリファレンス',
+                price: 2680,
+                publisher: '技術評論社',
+            },
+            {
+                isbn: '978-4-7981-3547-2',
+                title: '独習PHP 第3版',
+                price: 3200,
+                publisher: '遊泳社',
+            },
+            {
+                isbn: '978-4-8222-9893-7',
+                title: '基礎からしっかり学ぶC++の教科書',
+                price: 2800,
+                publisher: '日経BP社',
+            },
+        ];
+        return { books };
+    }
+}`,
+    'chapter7_code6': `export const appConfig: ApplicationConfig = {
+      providers: [
+        provideZoneChangeDetection({ eventCoalescing: true }), 
+        provideRouter(routes),
+        provideHttpClient(),  // スタンドアロン方式ではapp.config.tsのprovidersでインポートする
+        importProvidersFrom(InMemoryWebApiModule.forRoot(BooksData, { delay: 500 })), // スタンドアロン方式
+      ]
+    };`,
+    'chapter7_code7': `constructor(private http: HttpClient) { }`,
+    'chapter7_code8': `onclickGet() {
+    this.http.get<Book[]>('/api/books').subscribe(
+        response => {
+        console.log(response);
+        this.books2 = response;
+        }
+    );
+}`,
+    'chapter7_code9': `<form>
+    <input type="button" (click)="onclickGet()" value="送信（get）">
+</form>
+<div>
+    <pre>{{books2 | json}}</pre>
+</div>`,
+    'chapter7_code10': `a`,
+    'chapter7_code11': `a`,
 }
 
 getMessage(messageId: string, ...params: string[]): string {

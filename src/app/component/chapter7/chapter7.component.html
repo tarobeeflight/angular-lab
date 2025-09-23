@@ -21,7 +21,10 @@
                         <app-output-block>
                             <table class="table">
                                 <tr>
-                                    <th>ISBNコード</th><th>書名</th><th>価格</th><th>出版社</th>
+                                    <th>ISBNコード</th>
+                                    <th>書名</th>
+                                    <th>価格</th>
+                                    <th>出版社</th>
                                 </tr>
                                 <tr *ngFor="let b of books">
                                     <td>{{b.isbn}}</td>
@@ -67,19 +70,117 @@
             <div class="section-title">{{chapterService.getFormatedTitle(7, 4)}}</div>
             <div class="section-contents">
                 <div class="unit">
-                    <div class="unit-title">基本</div>
+                    <div class="unit-title">angular-in-memory-web-api</div>
                     <div class="unit-contents">
-                        <app-output-block>
-                            <form>
-                                <input type="button" (click)="onclick()" value="送信">
-                            </form>
-                            <div><pre>{{books | json}}</pre></div>
-                        </app-output-block>
+                        <ol>
+                            <li>
+                                ライブラリのインポート
+                                <div>
+                                    以下のコマンドを実行しライブラリをインストールする
+                                    <ul>
+                                        <li>&#64;以降はバージョンを表しており、省略した場合最新バージョンをインストールする。</li>
+                                        <li>Angularのバージョンと互換性のあるバージョンを指定する必要がある</li>
+                                    </ul>
+                                    <app-code-block messageId="chapter7_code4" filename="コマンドプロンプト"
+                                        language="コマンドプロンプト"></app-code-block>
+                                </div>
+                            </li>
+                            <li>
+                                ダミーデータベースクラスの作成
+                                <div>
+                                    <ul>
+                                        <li>InMemoryDbServiceを継承したクラスを作成する</li>
+                                        <li>createDb()を作成する（overrideではない）</li>
+                                        <li>createDb()のレスポンスは任意のオブジェクト型</li>
+                                        <li>このオブジェクトのプロパティ名が下記「ダミーデータへのアクセス」のURL名になる</li>
+                                    </ul>
+                                </div>
+                                <app-code-block messageId="chapter7_code5" filename="books-data.ts"
+                                    language="ts"></app-code-block>
+                            </li>
+                            <li>
+                                プロバイダーのインポート
+                                <div>
+                                    app.config.tsのprovidersに追加する<br>
+                                    ※provideHttpClient()はimportProvidersFromの前に置く必要がある
+                                    <app-code-block messageId="chapter7_code6" filename="app-config.ts"
+                                        language="ts"></app-code-block>
+                                </div>
+                            </li>
+                            <li>
+                                ダミーデータへのアクセス
+                                <div>
+                                    httpサービスを利用して、アクセス方法（getやpost）とURLでレスポンスが決まっている。<br>
+                                    URLは "/api/｛ダミーデータオブジェクトのプロパティ名｝"<br>
+                                    詳細はHttpサービス項目に記載<br>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="unit">
+                    <div class="unit-title">Httpサービス</div>
+                    <div class="unit-contents">
+                        <ol>
+                            <li>
+                                プロバイダーのインポート
+                                <div>
+                                    app.config.tsのprovidersに追加する<br>
+                                    ※ angular-in-memory-web-apiを参照
+                                </div>
+                            </li>
+                            <li>
+                                コンポーネント/サービスへの注入
+                                <div>
+                                    httpサービスを使用するクラスのコンストラクタに注入
+                                    <app-code-block messageId="chapter7_code7" filename=".ts"
+                                        language="ts"></app-code-block>
+                                </div>
+                            </li>
+                            <li>
+                                HTTP通信
+                                <ul>
+                                    <li>
+                                        get()メソッド
+                                        <div>
+                                            <app-syntax-block messageId="chapter7_syntax1" title="データを渡す側（親コンポーネント）">
+                                                <app-syntax-explain>
+                                                    <ul>
+                                                        <li>get()の引数にURL、ジェネリクスでレスポンスの型を指定する。指定しない場合、Object型になる。</li>
+                                                        <li>get()の戻り値はObservable&lt;T&gt;になる。</li>
+                                                    </ul>
+                                                </app-syntax-explain>
+                                            </app-syntax-block>
+                                            <app-code-block messageId="chapter7_code8" filename=".ts"
+                                                language="ts"></app-code-block>
+                                            <app-code-block messageId="chapter7_code9" filename=".html"
+                                                language="html"></app-code-block>
+                                            <app-output-block>
+                                                <form>
+                                                    <input type="button" (click)="onclickGet()" value="送信（get）">
+                                                    <input type="button" (click)="onclickPostByUrlendoded()" value="送信（post）">
+                                                </form>
+                                                <div>
+                                                    <pre>{{books2 | json}}</pre>
+                                                </div>
+                                            </app-output-block>
+                                        </div>
+                                    </li>
+                                    <!-- todo : 7.4.3POSTメソッドからだが、7.4.5サービスクラスに分離は先にやってていいからgetも含めてサービスに分離してから続き -->
+                                    <!-- todo : 7.4.6のようにget, postなどを一覧で記述して、一気に記載でもよい。構文もいらんかも。 -->
+                                    <!-- todo : 先にメッセージをxmlに分離する方法を調べてもいい。社用pc参考にしてもいい。→このままでいい -->
+                                    <!-- todo : 7章終わったらコミットする -->
+                                     ★getは成功、postは失敗。in-memory-web-apiとの連携のため、調査難航。実サーバー立てたときに再挑戦。
+                                </ul>
+                            </li>
+                        </ol>
+
                     </div>
                 </div>
             </div>
         </div>
 
-        
+
     </div>
 </div>

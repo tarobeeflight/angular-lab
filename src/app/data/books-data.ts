@@ -4,7 +4,8 @@ import { Book } from '../entity/book';
 
 export class BooksData implements InMemoryDbService {
     createDb(reqInfo?: RequestInfo): {} | Observable<{}> | Promise<{}> {
-        const books: Book[] = [
+        console.log('createDB start');
+        let books: Book[] = [
             {
                 isbn: '978-4-7741-8411-1',
                 title: '改訂新版JavaScript本格入門',
@@ -28,12 +29,6 @@ export class BooksData implements InMemoryDbService {
                 title: '独習PHP 第3版',
                 price: 3200,
                 publisher: '遊泳社',
-            },
-            {
-                isbn: '978-4-8222-9893-7',
-                title: '基礎からしっかり学ぶC++の教科書',
-                price: 2800,
-                publisher: '日経BP社',
             },
         ];
         return { books };
